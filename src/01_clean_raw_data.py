@@ -24,8 +24,8 @@ df = df.drop(columns=["end_time", "start_time"])
 df = df.rename(columns={"uphill": "elevation_gain(feet)"})
 df["elevation_gain(feet)"] = df["elevation_gain(feet)"] * 3.28084
 
-df = df.rename(columns={"length_3d": "distance(feet)"})
-df["distance(feet)"] = df["distance(feet)"] * 3.28084
+df = df.rename(columns={"length_3d": "distance(miles)"})
+df["distance(miles)"] = df["distance(miles)"] * 3.28084 / 5280
 
 df.to_csv("../data/processed/cleaned_hike_data.csv")
 
