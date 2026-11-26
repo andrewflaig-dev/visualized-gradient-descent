@@ -27,5 +27,12 @@ df["elevation_gain(feet)"] = df["elevation_gain(feet)"] * 3.28084
 df = df.rename(columns={"length_3d": "distance(miles)"})
 df["distance(miles)"] = df["distance(miles)"] * 3.28084 / 5280
 
+# Get reasonable data
+df = df[
+    (df["elapsed_time(hours)"] >= 0.5) & (df["elapsed_time(hours)"] <= 16) &
+    (df["elevation_gain(feet)"] >= 0) & (df["elevation_gain(feet)"] <= 10000) &
+    (df["distance(miles)"] >= 0.5) & (df["distance(miles)"] <= 20)
+]
+
 df.to_csv("../data/processed/cleaned_hike_data.csv")
 
