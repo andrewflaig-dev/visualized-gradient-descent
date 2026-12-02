@@ -105,5 +105,17 @@ anim = FuncAnimation(
         repeat=True
     )
 
+# everything looks good now its time to make this thing look pretty
+# dark mode
+fig.patch.set_facecolor('#0d1117')
+ax.set_facecolor('#0d1117')
+
+for pane in [ax.xaxis.pane, ax.yaxis.pane, ax.zaxis.pane]:
+    pane.fill = False
+    pane.set_edgecolor('#30363d')
+
+ax.grid(color='#30363d', linestyle=':', linewidth=0.8)
+
+
 plt.show()
 
