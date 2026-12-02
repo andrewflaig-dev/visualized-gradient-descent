@@ -56,7 +56,10 @@ fig = plt.figure(figsize=(10, 7))
 fig.patch.set_facecolor('#0d1117')
 ax = fig.add_subplot(projection="3d")
 ax.set_facecolor('#0d1117')
-ax.view_init(elev=32, azim=125)
+ax.view_init(elev=25, azim=130)
+ax.set_title("Gradient Descent Trajectory on Hiking Pace Loss Surface\n" 
+             r"$\bf{Parameters:}$ Distance (hrs/mi) vs. Elevation (hrs/kft) $\rightarrow$ MSE Loss", 
+             fontsize=15, color="#e6edf3", pad=25)
 
 # panes and grid
 for pane in [ax.xaxis.pane, ax.yaxis.pane, ax.zaxis.pane]:
@@ -65,10 +68,10 @@ for pane in [ax.xaxis.pane, ax.yaxis.pane, ax.zaxis.pane]:
 ax.grid(color='#30363d', linestyle=':', linewidth=0.8)
 
 # axis work
-ax.set_xlabel("Weight of Elevation", color="#8b949e", labelpad=10)
-ax.set_ylabel("Weight of Distance", color="#8b949e", labelpad=10)
-ax.set_zlabel("Loss Function (MSE)", color="#8b949e", labelpad=10)
-ax.tick_params(colors="#8b949e")
+ax.set_xlabel("Weight of Elevation", color="#8b949e", labelpad=15)
+ax.set_ylabel("Weight of Distance", color="#8b949e", labelpad=15)
+ax.set_zlabel("Loss Function (MSE)", color="#8b949e", labelpad=20)
+ax.tick_params(colors="#8b949e", labelsize=8)
 
 # Create data
 w_elev_range = np.linspace(-10, 10, 100) # get a wide range to better vizualize data
@@ -102,10 +105,10 @@ lead_point, = ax.plot([], [], [],      # Starts empty so x,y,z must be empty
                         zorder=11,
                         label="Current State")
 
-hud_text = ax.text2D(0.05, 0.9, "", 
+hud_text = ax.text2D(0.80, 0.85, "", 
                      transform=ax.transAxes,
                      color="white",
-                     fontsize=10,
+                     fontsize=9,
                      family="monospace",
                      bbox=dict(boxstyle="round,pad=0.5", facecolor="#161b22", edgecolor="#30363d", alpha=0.85))
 
@@ -127,7 +130,7 @@ def update(frame):
     hud_text.set_text(f"Epoch:  {frame:4d} / {len(w_elev_history)-1}\n" 
                       f"w_elev: {w_elev_history[frame]:6.3f} hrs/kft\n" 
                       f"w_dist: {w_dist_history[frame]:6.3f} hrs/mile\n" 
-                      f"MSE:    {loss_history[frame]:7.2f}")
+                      f"MSE: {loss_history[frame]:7.2f}")
     
     return grad_line, lead_point, hud_text
 
@@ -141,4 +144,5 @@ anim = FuncAnimation(
         repeat=True
     )
 
-plt.show()
+writer = PillowWriter(fps=25)
+anim.save("../grad_descent_naismiths_rule.gif", writer=writer, dpi=100)
