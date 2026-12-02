@@ -19,13 +19,14 @@ w_dist = -9
 
 M = len(y_time)
 learning_rate = 0.001
-epochs = 600
+tol = 1e-3              # lets make the descent go until convergence now
+max_epochs = 5000
 
 w_dist_history = [w_dist]
 w_elev_history = [w_elev]
 loss_history = [np.mean(((w_dist * x_dist + w_elev * x_elev) - y_time) ** 2)]
 
-for epoch in range(epochs): # grad descent
+for epoch in range(max_epochs): # grad descent
     y_pred = w_dist * x_dist + w_elev * x_elev
     error = y_pred - y_time
 
@@ -38,32 +39,53 @@ for epoch in range(epochs): # grad descent
     new_pred = w_dist * x_dist + w_elev * x_elev
     curr_loss = np.mean((new_pred - y_time) ** 2)
 
+
     w_dist_history.append(w_dist)
     w_elev_history.append(w_elev)
     loss_history.append(curr_loss)
 
+    # check for convergence or minimal change
+    grad_norm = np.sqrt(grad_dist ** 2 + grad_elev ** 2)
+    loss_diff = abs(loss_history[-2] - curr_loss)
+    if grad_norm < tol or loss_diff < tol:
+        break
+
 # Lets graph now bang
-fig = plt.figure()
+# set up the figure
+fig = plt.figure(figsize=(10, 7))
+fig.patch.set_facecolor('#0d1117')
 ax = fig.add_subplot(projection="3d")
+ax.set_facecolor('#0d1117')
+ax.view_init(elev=32, azim=125)
 
-ax.set_xlabel("Weight of Elevation")
-ax.set_ylabel("Weight of Distance")
-ax.set_zlabel("Loss Function (MSE)")
+# panes and grid
+for pane in [ax.xaxis.pane, ax.yaxis.pane, ax.zaxis.pane]:
+    pane.fill = False
+    pane.set_edgecolor('#30363d')
+ax.grid(color='#30363d', linestyle=':', linewidth=0.8)
 
+# axis work
+ax.set_xlabel("Weight of Elevation", color="#8b949e", labelpad=10)
+ax.set_ylabel("Weight of Distance", color="#8b949e", labelpad=10)
+ax.set_zlabel("Loss Function (MSE)", color="#8b949e", labelpad=10)
+ax.tick_params(colors="#8b949e")
+
+# Create data
 w_elev_range = np.linspace(-10, 10, 100) # get a wide range to better vizualize data
 w_dist_range = np.linspace(-10, 10, 100)
-
 X, Y = np.meshgrid(w_elev_range, w_dist_range)
 
 predictions = Y[:,:,None] * x_dist + X[:,:,None] * x_elev
 Z = np.mean((predictions - y_time) ** 2, axis=2)
 
+# plot the surface
 ax.plot_surface(X, Y, Z,
                 cmap=cm.plasma,
                 linewidth=0,
                 alpha=0.75,
                 antialiased=True)
 
+# set up for animation
 grad_line, = ax.plot([], [], [],      # Starts empty so x,y,z must be empty
                         color="crimson",
                         linewidth=3,
@@ -80,8 +102,14 @@ lead_point, = ax.plot([], [], [],      # Starts empty so x,y,z must be empty
                         zorder=11,
                         label="Current State")
 
-ax.view_init(elev=32, azim=125)
+hud_text = ax.text2D(0.05, 0.9, "", 
+                     transform=ax.transAxes,
+                     color="white",
+                     fontsize=10,
+                     family="monospace",
+                     bbox=dict(boxstyle="round,pad=0.5", facecolor="#161b22", edgecolor="#30363d", alpha=0.85))
 
+# animate!
 def update(frame):
     curr_x_trail = w_elev_history[:frame+1]
     curr_y_trail = w_dist_history[:frame+1]
@@ -94,28 +122,23 @@ def update(frame):
     lead_point.set_3d_properties(loss_history[frame])
 
     ax.view_init(elev=32, azim=125 + frame * 0.25) 
-    return grad_line, lead_point
 
+    #update tracker
+    hud_text.set_text(f"Epoch:  {frame:4d} / {len(w_elev_history)-1}\n" 
+                      f"w_elev: {w_elev_history[frame]:6.3f} hrs/kft\n" 
+                      f"w_dist: {w_dist_history[frame]:6.3f} hrs/mile\n" 
+                      f"MSE:    {loss_history[frame]:7.2f}")
+    
+    return grad_line, lead_point, hud_text
+
+step = max(1, len(w_elev_history) // 300) # improves animation for large epochs
 anim = FuncAnimation(
         fig,
         update,
-        frames=len(w_elev_history),
+        frames=range(0, len(w_elev_history), step),
         interval=25,
         blit=False,
         repeat=True
     )
 
-# everything looks good now its time to make this thing look pretty
-# dark mode
-fig.patch.set_facecolor('#0d1117')
-ax.set_facecolor('#0d1117')
-
-for pane in [ax.xaxis.pane, ax.yaxis.pane, ax.zaxis.pane]:
-    pane.fill = False
-    pane.set_edgecolor('#30363d')
-
-ax.grid(color='#30363d', linestyle=':', linewidth=0.8)
-
-
 plt.show()
-
