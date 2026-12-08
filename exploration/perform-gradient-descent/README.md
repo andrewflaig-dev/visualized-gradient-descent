@@ -21,7 +21,7 @@ $$\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)$$
 To just lubricate the gears, I'm going to do gradient descent on a paraboloid. 
 Doing this helped me see the setup for the visualization and dip my toes into gradient descent.
 #### Paraboloid Gif
-![Gradient Descent on a Paraboloid](images/grad_decent_on_paraboloid.gif) 
+![Gradient Descent on a Paraboloid](../../outputs/grad_decent_on_paraboloid.gif) 
 
 ### Visualizing on Real World Data
 To visualize gradient descent, the best option is to do it based on a prediction using linear regression with a single feature as we can use w (weight) and b (bias) as our X and Y, and our loss function as Z

@@ -15,8 +15,8 @@
     Linspace also is easier to find steps between say irrational numbers such as pi
 
 ### Parametric and Scatter Plots
-<img src="images/line_plot.gif" alt="Parametric Plot" width="40%" />
-<img src="images/scatter_plot.gif" alt="Scatter Plot" width="40%" />
+<img src="../../outputs/line_plot.gif" alt="Parametric Plot" width="40%" />
+<img src="../../outputs/scatter_plot.gif" alt="Scatter Plot" width="40%" />
 
 ## Going from parametric and scatter to Surface
 Parametric and scatter plots take data in that is in a form of a 1D array.
@@ -45,7 +45,7 @@ Then, these are evaluated at the z-axis to create the carpet
     Z can just be a 2D array of real-world measurements! (This is what I'll eventually be doing)
 
 ### Surface Plot
-<img src="images/surface_plot.gif" alt="Surface Plot" width="50%" />
+<img src="../../outputs/surface_plot.gif" alt="Surface Plot" width="50%" />
 
 
 ## Adding a line ON the surface
@@ -56,7 +56,7 @@ The meshgrid created 2D matricies of shape 100x100, the line needs x,y,z 1D arra
     Study says N=100-300 is the 'sweet spot' for 3D
 
 ### Surface Plot with Lines
-<img src="images/surface_plot_with_lines.gif" alt="Surface Plot With Lines" width="50%" />
+<img src="../../outputs/surface_plot_with_lines.gif" alt="Surface Plot With Lines" width="50%" />
 
 # Real-World-Data
 ## Visualize Great Smokey Mountains
@@ -65,7 +65,8 @@ I love hiking. This last summer I did a five-day backpacking trip to The Great S
 ![Smokeys Photo](Great_Smokey_Mountains_Trip/Smokeys8.JPG) Me on the left - All photos were on film, there's more in that folder if interested
 
 ### Smokeys Elevation Visualization
-<img src="images/smokeys_elevation.gif" alt="Smokeys Elevation Graph" width="50%" />
+<img src="../../outputs/smokeys_elevation.gif" alt="Smokeys Elevation Graph" width="50%" />
+<br>
 The graph animation is short due to run time and I was impatient...
 
 # Making a line animated on a surface
@@ -75,7 +76,7 @@ Were going to need a line and a head. This is so that it loooks like the line is
 The head will be a point.
 
 ### Animated Line Graph
-<img src="images/tracer_animation.gif" alt="Tracer Animation Graph" width="50%" /> 
+<img src="../../outputs/tracer_animation.gif" alt="Tracer Animation Graph" width="50%" /> 
 Based on what I've looked up, its tricky for the tracer to not appear "on top of everything" so I'm okay with this for now
 
 

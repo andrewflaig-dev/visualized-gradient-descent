@@ -1,10 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm
-from matplotlib import cm
-import sympy as sp
 
-# Core data for every graph to be made
+# Core data
 fig = plt.figure()
 ax = fig.add_subplot(projection="3d")
 

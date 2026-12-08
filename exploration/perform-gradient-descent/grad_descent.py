@@ -1,6 +1,5 @@
 import matplotlib
 import matplotlib.pyplot as plt
-import plot_creation
 import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 
