@@ -25,9 +25,9 @@ Ever lingering goal:
     
     Visualizing Gradient Descent with just numpy and pandas frameworks to express deep understanding of machine learning techniques.
 
-<li><a href="prework/3D-Plot-Exploration/README.md">Learn to Plot in 3-Dimensional Space</a></li>
+<li><a href="exploration/3D-Plot-Exploration/README.md">Learn to Plot in 3-Dimensional Space</a></li>
 <li>Learn how to animate a 3D graph</li>
-<li><a href="prework/perform-gradient-descent/README.md">Learn how to visualize gradient descent</a></li>
+<li><a href="exploration/perform-gradient-descent/README.md">Learn how to visualize gradient descent</a></li>
 <li>Refresh what I already know about gradient descent</li>
 <li><a href="src/README.md">Perform gradient descent on real world data</a></li>
 <li>Visualize that descent on the loss function</li>
