@@ -3,8 +3,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib import cm
+from pathlib import Path
 
-PATH = "/Users/andrewflaig/Visualized-Gradient-Descent/visualized-gradient-descent/data/processed/cleaned_hike_data.csv"
+PROJECT_FOLDER = Path(__file__).resolve().parent.parent
+PATH = PROJECT_FOLDER / "data" / "processed" / "cleaned_hike_data.csv"
 hike_data = pd.read_csv(PATH)
 
 x_elev = hike_data["elevation_gain(feet)"].to_numpy()
@@ -19,7 +21,7 @@ w_dist = -9
 
 M = len(y_time)
 learning_rate = 0.001
-tol = 1e-3              # lets make the descent go until convergence now
+tol = 1e-9             # lets make the descent go until convergence now
 max_epochs = 5000
 
 w_dist_history = [w_dist]
@@ -145,4 +147,4 @@ anim = FuncAnimation(
     )
 
 writer = PillowWriter(fps=25)
-anim.save("../grad_descent_naismiths_rule.gif", writer=writer, dpi=100)
+anim.save(PROJECT_FOLDER / "outputs" / "grad_descent_naismiths_rule.gif", writer=writer, dpi=100)
